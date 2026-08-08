@@ -17,7 +17,7 @@ jobs:
       url: http://staging.devsecure.local
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Deploy Container
         run: |
@@ -38,7 +38,7 @@ jobs:
       url: http://api.devsecure.local
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Deploy Container
         run: |
