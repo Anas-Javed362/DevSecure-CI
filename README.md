@@ -467,11 +467,4 @@ These limitations are explicitly documented in the project.
 
 ---
 
-## License
 
-MIT License
-
-```
-
-This version is **structured enough for a serious GitHub portfolio repository without becoming unnecessarily large**. It keeps your actual architecture, implementation status, verification results, and enterprise/DevSecOps positioning instead of turning the README into a resume.
-```
