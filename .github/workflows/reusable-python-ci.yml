@@ -1,0 +1,55 @@
+name: Reusable Python CI
+
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        required: false
+        type: string
+        default: '3.12'
+      coverage-gate:
+        required: false
+        type: number
+        default: 90
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Ruff Linter
+        run: ruff check src/
+
+      - name: Run Black Formatter Check
+        run: black --check src/ tests/
+
+      - name: Run Pytest with Coverage
+        run: |
+          pytest --cov=src/devsecure_api --cov-report=term-missing --cov-report=xml
+
+      - name: Verify Coverage Gate
+        run: |
+          coverage report --fail-under=${{ inputs.coverage-gate }}
+
+      - name: Upload Coverage XML
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report-python-${{ inputs.python-version }}
+          path: coverage.xml
+          retention-days: 14

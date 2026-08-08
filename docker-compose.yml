@@ -1,0 +1,14 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devsecure-api:latest
+    container_name: devsecure-api
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=local
+      - DEBUG=true
+      - PORT=8000
+    restart: unless-stopped

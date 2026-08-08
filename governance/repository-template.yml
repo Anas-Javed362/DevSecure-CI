@@ -1,0 +1,17 @@
+repository_name: payment-service-api
+visibility: public
+default_branch: main
+required_reviews: 1
+required_status_checks:
+  - "lint-and-test (3.12)"
+  - "security-scan"
+  - "docker-build-and-scan"
+codeowners:
+  - "* @enterprise-platform-team"
+actions_policy: selected
+security_policy:
+  secret_scanning: enabled
+  dependabot: enabled
+environments:
+  - staging
+  - production

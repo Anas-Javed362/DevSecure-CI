@@ -1,0 +1,15 @@
+# Global default owners
+*       @Anas-Javed362/platform-engineering-team
+
+# Critical Action pipelines and workflow templates
+/.github/workflows/     @Anas-Javed362/devops-security-admin
+/.github/workflow-templates/    @Anas-Javed362/devops-security-admin
+
+# Compliance policies
+/governance/            @Anas-Javed362/devops-security-admin
+
+# Migration and onboarding settings
+/migration/             @Anas-Javed362/migration-engineers
+
+# Technical documentation
+/docs/                  @Anas-Javed362/tech-writers

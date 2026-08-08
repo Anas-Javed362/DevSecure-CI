@@ -1,0 +1,17 @@
+name: Security Scan Pipeline Template
+
+on:
+  push:
+    branches: [ $default-branch ]
+  pull_request:
+    branches: [ $default-branch ]
+  schedule:
+    - cron: '0 0 * * 0'
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  security:
+    uses: Anas-Javed362/DevSecure-CI/.github/workflows/reusable-security-scan.yml@main

@@ -1,0 +1,32 @@
+# Python artifacts and virtualenv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Local secrets & env config
+.env
+.env.local
+.env.*.local
+
+# IDE configurations
+.vscode/
+.idea/
+*.suo
+*.sln
+*.swp
+
+# Container configurations
+docker-compose.override.yml
+
+# Locally generated reports & automation files
+migration/reports/
+governance/reports/
+migration/generated_workflows/
+metrics/productivity-report.*

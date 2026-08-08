@@ -1,0 +1,35 @@
+repositories:
+  - name: payment-api
+    source: azure-devops
+    target: github
+    default_branch: main
+    pipelines:
+      - name: CI-Build
+        path: /pipelines/payment-api-ci.yml
+        type: build
+      - name: CD-Deploy
+        path: /pipelines/payment-api-cd.yml
+        type: release
+    variables:
+      - name: SYSTEM_DEBUG
+        value: "false"
+      - name: DB_CONNECTION_STRING
+        secret: true
+    branch_policies:
+      minimum_approvers: 2
+      require_build_success: true
+
+  - name: customer-service
+    source: azure-devops
+    target: github
+    default_branch: main
+    pipelines:
+      - name: Service-Main-CI
+        path: /pipelines/customer-service.yml
+        type: build
+    variables:
+      - name: LOG_LEVEL
+        value: "info"
+    branch_policies:
+      minimum_approvers: 1
+      require_build_success: false

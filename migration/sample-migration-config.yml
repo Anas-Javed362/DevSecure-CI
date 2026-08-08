@@ -1,0 +1,13 @@
+migration_settings:
+  azure_organization: "metlife-enterprise"
+  azure_project: "financial-services"
+  github_target_org: "Anas-Javed362"
+  create_teams: true
+  map_users: true
+  user_mapping_file: "migration/user_mapping.csv"
+  default_runner_group: "self-hosted-runners"
+  secrets_migration_strategy: "placeholder-recreate"
+  security_scanning:
+    enable_codeql: true
+    enable_dependabot: true
+    enable_secret_scanning: true

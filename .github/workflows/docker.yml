@@ -1,0 +1,22 @@
+name: Docker Image Pipeline
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*.*.*' ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  build-image:
+    name: Call Reusable Container Build
+    uses: ./.github/workflows/reusable-docker-build.yml
+    with:
+      image-name: 'devsecure-api'
+      image-tag: ${{ github.ref_name }}
+      push-to-ghcr: ${{ github.event_name == 'push' }}

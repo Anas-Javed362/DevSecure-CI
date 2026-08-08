@@ -1,0 +1,12 @@
+actions:
+  enabled: true
+  allowed_actions: selected
+  verified_allowed: true
+  selected_actions_allow_list:
+    - actions/*
+    - github/codeql-action/*
+    - aquasecurity/trivy-action/*
+    - docker/setup-buildx-action/*
+    - docker/login-action/*
+    - docker/build-push-action/*
+    - anchore/sbom-action/*

@@ -1,0 +1,14 @@
+repository:
+  visibility: public
+  allow_rebase_merge: false
+  allow_squash_merge: true
+  allow_merge_commit: false
+  delete_branch_on_merge: true
+  has_issues: true
+  has_projects: false
+  has_wiki: false
+  security_scanning:
+    secret_scanning: enabled
+    secret_scanning_push_protection: enabled
+    dependabot_alerts: enabled
+    dependabot_security_updates: enabled
