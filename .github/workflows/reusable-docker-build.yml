@@ -58,7 +58,7 @@ jobs:
         continue-on-error: true
 
       - name: Upload Trivy Image SARIF Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trivy-image-results
           path: trivy-image-results.sarif
@@ -73,7 +73,7 @@ jobs:
         continue-on-error: true
 
       - name: Upload SBOM Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sbom-report
           path: sbom.spdx.json
