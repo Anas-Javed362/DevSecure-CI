@@ -26,14 +26,14 @@ jobs:
           python scripts/productivity_metrics.py --repo ${{ github.repository }} --token ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload Metrics JSON
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: productivity-metrics-json
           path: metrics/productivity-report.json
           retention-days: 30
 
       - name: Upload Metrics CSV
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: productivity-metrics-csv
           path: metrics/productivity-report.csv
